@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATAP Studio — Arsitektur & Desain Interior, Yogyakarta</title>
+<meta name="description" content="ATAP Studio adalah studio arsitektur dan desain interior di Yogyakarta yang merancang ruang fungsional, kontekstual, dan berkelanjutan.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Bootstrap CSS (components: navbar collapse, carousel, modal, accordion, tooltip) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Tailwind (utility classes, preflight disabled to avoid clashing with Bootstrap base) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    corePlugins: { preflight: false },
+    theme: {
+      extend: {
+        colors: {
+          ink: '#1C1B19',
+          inkdeep: '#121110',
+          paper: '#EDE8DE',
+          paperlight: '#FAF8F3',
+          stone: '#A8A296',
+          stonedark: '#726C60',
+          moss: '#4A5D43',
+          mosslight: '#6B8560',
+          brass: '#B08D57',
+          brasslight: '#C9A876',
+          rust: '#9C5A3C'
+        },
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['IBM Plex Mono', 'monospace']
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{
+    --ink: #1C1B19;
+    --paper: #EDE8DE;
+    --paper-light: #FAF8F3;
+    --stone: #A8A296;
+    --moss: #4A5D43;
+    --brass: #B08D57;
+  }
+  html { scroll-behavior: smooth; }
+  body{
+    font-family:'Inter',sans-serif;
+    background-color: var(--paper-light);
+    color: var(--ink);
+    transition: background-color .4s ease, color .4s ease;
+  }
+  html.dark body{ background-color:#121110; color:#EDE8DE; }
+
+  h1,h2,h3,h4, .font-display{ font-family:'Fraunces',serif; }
+  .font-mono-label{ font-family:'IBM Plex Mono',monospace; letter-spacing:.08em; }
+
+  /* Blueprint grid background */
+  .blueprint-bg{
+    background-image:
+      linear-gradient(rgba(28,27,25,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28,27,25,.06) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+  html.dark .blueprint-bg{
+    background-image:
+      linear-gradient(rgba(237,232,222,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(237,232,222,.07) 1px, transparent 1px);
+  }
+
+  /* Corner registration marks - recurring structural device echoing drawing sheets */
+  .sheet-mark{ position:relative; }
+  .sheet-mark::before{
+    content: attr(data-sheet);
+    position:absolute;
+    top:0; left:0;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.12em;
+    color: var(--brass);
+    border-top:1px solid var(--brass);
+    padding-top:6px;
+    text-transform:uppercase;
+  }
+  .crosshair{
+    position:absolute; width:14px; height:14px; pointer-events:none;
+  }
+  .crosshair::before, .crosshair::after{
+    content:''; position:absolute; background: var(--brass); opacity:.55;
+  }
+  .crosshair::before{ width:14px; height:1px; top:6.5px; left:0; }
+  .crosshair::after{ width:1px; height:14px; left:6.5px; top:0; }
+
+  /* Hero drawing animation */
+  .draw-path{
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+    animation: draw 2.6s ease forwards;
+  }
+  .draw-path.delay1{ animation-delay: .3s; }
+  .draw-path.delay2{ animation-delay: .7s; }
+  .draw-path.delay3{ animation-delay: 1.1s; }
+  @keyframes draw{ to{ stroke-dashoffset: 0; } }
+
+  .compass-rose{ transform-origin: center; animation: spin-in 2.2s ease .6s both; }
+  @keyframes spin-in{ from{ opacity:0; transform: rotate(-40deg) scale(.7);} to{ opacity:1; transform: rotate(0) scale(1);} }
+
+  /* Scroll reveal */
+  .reveal{ opacity:0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in-view{ opacity:1; transform: translateY(0); }
+  .reveal-stagger.in-view > *{ opacity:1; transform: translateY(0); }
+  .reveal-stagger > *{ opacity:0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal-stagger.in-view > *:nth-child(1){ transition-delay: .05s; }
+  .reveal-stagger.in-view > *:nth-child(2){ transition-delay: .15s; }
+  .reveal-stagger.in-view > *:nth-child(3){ transition-delay: .25s; }
+  .reveal-stagger.in-view > *:nth-child(4){ transition-delay: .35s; }
+  .reveal-stagger.in-view > *:nth-child(5){ transition-delay: .45s; }
+  .reveal-stagger.in-view > *:nth-child(6){ transition-delay: .55s; }
+
+  /* Cards */
+  .service-card{ border:1px solid rgba(28,27,25,.12); transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
+  .service-card:hover{ transform: translateY(-6px); border-color: var(--brass); box-shadow: 0 14px 30px -18px rgba(28,27,25,.35); }
+  html.dark .service-card{ border-color: rgba(237,232,222,.14); }
+
+  .project-card{ overflow:hidden; cursor:pointer; }
+  .project-card img{ transition: transform .6s ease; }
+  .project-card:hover img{ transform: scale(1.07); }
+  .project-overlay{ background: linear-gradient(180deg, rgba(18,17,16,0) 30%, rgba(18,17,16,.86) 100%); opacity:.85; transition:opacity .4s ease; }
+
+  /* Nav */
+  #mainNav{ transition: background-color .35s ease, box-shadow .35s ease, padding .35s ease; }
+  #mainNav.scrolled{ background-color: var(--paper-light); box-shadow: 0 1px 0 rgba(28,27,25,.1); }
+  html.dark #mainNav.scrolled{ background-color:#121110; box-shadow: 0 1px 0 rgba(237,232,222,.1); }
+  .nav-link-custom{ position:relative; }
+  .nav-link-custom::after{
+    content:''; position:absolute; left:0; bottom:-4px; width:0; height:1px; background: var(--brass);
+    transition: width .3s ease;
+  }
+  .nav-link-custom:hover::after, .nav-link-custom.active-link::after{ width:100%; }
+
+  /* Buttons */
+  .btn-brass{
+    background-color: var(--ink); color: var(--paper-light);
+    border:1px solid var(--ink);
+    transition: background-color .3s ease, color .3s ease, transform .3s ease;
+  }
+  .btn-brass:hover{ background-color: var(--brass); border-color: var(--brass); color:#141310; transform: translateY(-2px); }
+  .btn-outline-custom{
+    border:1px solid var(--ink); color: var(--ink); transition: all .3s ease;
+  }
+  .btn-outline-custom:hover{ background: var(--ink); color: var(--paper-light); }
+  html.dark .btn-outline-custom{ border-color: var(--paper); color: var(--paper); }
+  html.dark .btn-outline-custom:hover{ background: var(--paper); color:#121110; }
+
+  /* Filter buttons */
+  .filter-btn{ transition: all .25s ease; }
+  .filter-btn.active-filter{ background: var(--ink); color: var(--paper-light); }
+
+  /* Counter */
+  .stat-num{ font-variant-numeric: tabular-nums; }
+
+  /* Bootstrap component re-skin */
+  .carousel-control-prev, .carousel-control-next{ width:5%; }
+  .accordion-button{ font-family:'Inter',sans-serif; font-weight:600; background: transparent; }
+  .accordion-button:not(.collapsed){ color: var(--moss); background-color: rgba(74,93,67,.06); box-shadow:none; }
+  .accordion-button:focus{ box-shadow: none; }
+  .accordion-item{ border-color: rgba(28,27,25,.12); background: transparent; }
+
+  /* Back to top */
+  #backToTop{ opacity:0; pointer-events:none; transition: opacity .3s ease, transform .3s ease; }
+  #backToTop.show{ opacity:1; pointer-events:auto; }
+
+  /* Preloader */
+  #preloader{ position:fixed; inset:0; z-index:9999; background: var(--paper-light); display:flex; align-items:center; justify-content:center; transition: opacity .6s ease, visibility .6s ease; }
+  #preloader.hide{ opacity:0; visibility:hidden; }
+
+  .marquee-track{ display:flex; animation: marquee 26s linear infinite; white-space:nowrap; }
+  @keyframes marquee{ from{ transform: translateX(0);} to{ transform: translateX(-50%);} }
+
+  ::selection{ background: var(--brass); color:#141310; }
+
+  input:focus, textarea:focus, select:focus{ outline: 2px solid var(--brass); outline-offset:2px; }
+  a:focus-visible, button:focus-visible{ outline: 2px solid var(--brass); outline-offset:2px; }
+
+  @media (prefers-reduced-motion: reduce){
+    .draw-path, .compass-rose, .reveal, .reveal-stagger > *, .marquee-track{ animation:none !important; transition:none !important; opacity:1 !important; transform:none !important; }
+  }
+</style>
+</head>
+
+<body class="font-body">
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="text-center">
+    <div class="font-mono-label text-xs text-stone mb-2">MEMUAT GAMBAR KERJA</div>
+    <div class="font-display text-3xl tracking-tight">jakii<span style="color:var(--brass)">.</span></div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="mainNav" class="navbar navbar-expand-lg fixed-top py-3">
+  <div class="container-xl flex items-center justify-between">
+    <a class="font-display text-2xl font-semibold" href="#beranda">jakii<span style="color:var(--brass)">.</span> <span class="font-mono-label text-[10px] align-top text-stone">STUDIO</span></a>
+
+    <button class="navbar-toggler border-0 lg:hidden" type="button" data-bs-toggle="collapse" data-bs-target="#navContent" aria-label="Buka menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navContent">
+      <ul class="navbar-nav gap-4 items-lg-center pt-3 pt-lg-0 font-medium text-sm">
+        <li class="nav-item"><a href="#tentang" class="nav-link-custom nav-link">Tentang</a></li>
+        <li class="nav-item"><a href="#layanan" class="nav-link-custom nav-link">Layanan</a></li>
+        <li class="nav-item"><a href="#proyek" class="nav-link-custom nav-link">Proyek</a></li>
+        <li class="nav-item"><a href="#proses" class="nav-link-custom nav-link">Proses</a></li>
+        <li class="nav-item"><a href="#jurnal" class="nav-link-custom nav-link">Jurnal</a></li>
+        <li class="nav-item"><a href="#kontak" class="nav-link-custom nav-link">Kontak</a></li>
+        <li class="nav-item">
+          <button id="darkToggle" aria-label="Ubah mode gelap/terang" class="w-9 h-9 rounded-full border border-current flex items-center justify-center">
+            <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </li>
+        <li class="nav-item">
+          <a href="#kontak" class="btn-brass px-4 py-2 rounded-sm text-sm inline-block">Konsultasi</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="beranda" class="blueprint-bg relative pt-32 pb-24 overflow-hidden">
+  <div class="container-xl px-4 grid lg:grid-cols-2 gap-12 items-center relative">
+    <div class="crosshair" style="top:110px; left:24px;"></div>
+    <div>
+      <p class="font-mono-label text-xs text-brass mb-4">STUDIO ARSITEKTUR & INTERIOR — YOGYAKARTA, EST. 2014</p>
+      <h1 class="font-display text-5xl md:text-6xl leading-[1.05] font-semibold mb-6">
+        Merancang Ruang,<br> Membangun <span class="italic" style="color:var(--moss)">Cerita.</span>
+      </h1>
+      <p class="text-stonedark md:text-lg max-w-md mb-8 leading-relaxed">
+        ATAP Studio menerjemahkan cara hidup klien menjadi ruang yang fungsional, kontekstual terhadap iklim tropis, dan dibangun untuk bertahan lama — dari rumah tinggal hingga ruang publik.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#proyek" class="btn-brass px-6 py-3 rounded-sm inline-block text-sm font-medium">Lihat Proyek Kami</a>
+        <a href="#kontak" class="btn-outline-custom px-6 py-3 rounded-sm inline-block text-sm font-medium">Konsultasi Gratis</a>
+      </div>
+    </div>
+
+    <div class="relative">
+      <svg viewBox="0 0 500 420" class="w-full h-auto" aria-hidden="true">
+        <rect x="30" y="30" width="440" height="360" fill="none" stroke="var(--stone)" stroke-width="1" class="draw-path"/>
+        <line x1="30" y1="200" x2="260" y2="200" stroke="var(--ink)" stroke-width="1.4" class="draw-path delay1"/>
+        <line x1="260" y1="30" x2="260" y2="390" stroke="var(--ink)" stroke-width="1.4" class="draw-path delay1"/>
+        <path d="M260 200 A 40 40 0 0 1 300 240" fill="none" stroke="var(--brass)" stroke-width="1.4" class="draw-path delay2"/>
+        <rect x="80" y="60" width="150" height="110" fill="none" stroke="var(--moss)" stroke-width="1.2" class="draw-path delay2"/>
+        <rect x="300" y="230" width="140" height="130" fill="none" stroke="var(--moss)" stroke-width="1.2" class="draw-path delay3"/>
+        <text x="90" y="55" font-family="IBM Plex Mono" font-size="9" fill="var(--stone)">RUANG KELUARGA</text>
+        <text x="310" y="225" font-family="IBM Plex Mono" font-size="9" fill="var(--stone)">TERAS BELAKANG</text>
+        <g class="compass-rose" transform="translate(400,80)">
+          <circle cx="0" cy="0" r="26" fill="none" stroke="var(--rust)" stroke-width="1"/>
+          <line x1="0" y1="-26" x2="0" y2="26" stroke="var(--rust)" stroke-width="1"/>
+          <line x1="-26" y1="0" x2="26" y2="0" stroke="var(--rust)" stroke-width="1"/>
+          <text x="-4" y="-32" font-family="IBM Plex Mono" font-size="10" fill="var(--rust)">U</text>
+        </g>
+      </svg>
+      <p class="font-mono-label text-[10px] text-stone absolute bottom-0 right-2">GBR. 01 — DENAH KONSEP, SKALA NTS</p>
+    </div>
+  </div>
+
+  <!-- stats strip -->
+  <div class="container-xl px-4 mt-20">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-black/10 pt-8 reveal-stagger reveal" id="statsRow">
+      <div>
+        <div class="font-display text-4xl font-semibold stat-num" data-count="128">0</div>
+        <p class="font-mono-label text-xs text-stone mt-1">PROYEK SELESAI</p>
+      </div>
+      <div>
+        <div class="font-display text-4xl font-semibold"><span class="stat-num" data-count="97">0</span>%</div>
+        <p class="font-mono-label text-xs text-stone mt-1">KLIEN KEMBALI / REFERENSI</p>
+      </div>
+      <div>
+        <div class="font-display text-4xl font-semibold stat-num" data-count="11">0</div>
+        <p class="font-mono-label text-xs text-stone mt-1">TAHUN BERDIRI</p>
+      </div>
+      <div>
+        <div class="font-display text-4xl font-semibold stat-num" data-count="8">0</div>
+        <p class="font-mono-label text-xs text-stone mt-1">PENGHARGAAN DESAIN</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE CLIENT STRIP -->
+<div class="border-y border-black/10 py-4 overflow-hidden">
+  <div class="marquee-track font-mono-label text-xs text-stone gap-16">
+    <span class="mx-8">KOPI ANJANI GROUP</span><span class="mx-8">YAYASAN TARA BUMI</span><span class="mx-8">HOTEL WASESA</span><span class="mx-8">DINAS PUPR DIY</span><span class="mx-8">SEKOLAH CENDANA</span><span class="mx-8">GRIYA SEMBADA</span>
+    <span class="mx-8">KOPI ANJANI GROUP</span><span class="mx-8">YAYASAN TARA BUMI</span><span class="mx-8">HOTEL WASESA</span><span class="mx-8">DINAS PUPR DIY</span><span class="mx-8">SEKOLAH CENDANA</span><span class="mx-8">GRIYA SEMBADA</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="tentang" class="py-24 relative">
+  <div class="container-xl px-4">
+    <div class="sheet-mark inline-block mb-14" data-sheet="SHEET A-01 / TENTANG KAMI"></div>
+    <div class="grid lg:grid-cols-2 gap-14 items-start">
+      <div class="reveal">
+        <img src="https://picsum.photos/seed/atapstudio-team/800/600" alt="Tim ATAP Studio berdiskusi di atas meja gambar" class="w-full rounded-sm object-cover" style="aspect-ratio:4/3;">
+      </div>
+      <div class="reveal">
+        <h2 class="font-display text-4xl font-semibold mb-6 leading-tight">Studio kecil, cara kerja yang teliti.</h2>
+        <p class="text-stonedark leading-relaxed mb-4">
+          ATAP Studio berdiri tahun 2014 dari sebuah kamar kos di Yogyakarta, dimulai oleh tiga arsitek muda yang percaya bahwa rumah tropis tidak butuh AC untuk terasa sejuk. Sebelas tahun kemudian, kami masih memegang prinsip yang sama: setiap ruang harus menjawab iklim, budaya, dan kebiasaan penghuninya — bukan sekadar tren.
+        </p>
+        <p class="text-stonedark leading-relaxed mb-8">
+          Kami membatasi jumlah proyek yang kami pegang setiap tahun agar setiap gambar kerja benar-benar diperiksa langsung, bukan diserahkan ke tim yang tidak dikenal klien.
+        </p>
+        <div class="grid grid-cols-2 gap-6">
+          <div class="border-l-2 pl-4" style="border-color:var(--moss)">
+            <h3 class="font-semibold mb-1">Kontekstual</h3>
+            <p class="text-sm text-stonedark">Desain merespons arah matahari, angin, dan material lokal Yogyakarta.</p>
+          </div>
+          <div class="border-l-2 pl-4" style="border-color:var(--brass)">
+            <h3 class="font-semibold mb-1">Berkelanjutan</h3>
+            <p class="text-sm text-stonedark">Memprioritaskan pencahayaan & ventilasi alami sebelum mesin.</p>
+          </div>
+          <div class="border-l-2 pl-4" style="border-color:var(--rust)">
+            <h3 class="font-semibold mb-1">Detail Dulu</h3>
+            <p class="text-sm text-stonedark">Sambungan, drainase, dan bukaan digambar sebelum estetika akhir.</p>
+          </div>
+          <div class="border-l-2 pl-4" style="border-color:var(--stonedark)">
+            <h3 class="font-semibold mb-1">Terukur</h3>
+            <p class="text-sm text-stonedark">Anggaran dan jadwal dipantau tiap dua minggu bersama klien.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="layanan" class="py-24 bg-paper/60" style="background-color: rgba(168,162,150,.1);">
+  <div class="container-xl px-4">
+    <div class="sheet-mark inline-block mb-4" data-sheet="SHEET A-02 / LAYANAN"></div>
+    <div class="flex flex-wrap justify-between items-end mb-14 mt-10">
+      <h2 class="font-display text-4xl font-semibold max-w-lg">Enam layanan, satu tim yang sama dari awal sampai serah terima.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-stagger reveal">
+      <!-- card 1 -->
+      <div class="service-card p-7 rounded-sm bg-paperlight/60">
+        <svg class="w-8 h-8 mb-5" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="1.4"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
+        <h3 class="font-semibold text-lg mb-2">Desain Arsitektur</h3>
+        <p class="text-sm text-stonedark leading-relaxed">Perancangan bangunan baru dari studi lahan hingga gambar kerja lengkap, siap tender.</p>
+      </div>
+      <!-- card 2 -->
+      <div class="service-card p-7 rounded-sm bg-paperlight/60">
+        <svg class="w-8 h-8 mb-5" viewBox="0 0 24 24" fill="none" stroke="var(--moss)" stroke-width="1.4"><path d="M4 19h16M4 15h16M8 11V4h8v7"/></svg>
+        <h3 class="font-semibold text-lg mb-2">Desain Interior</h3>
+        <p class="text-sm text-stonedark leading-relaxed">Tata ruang dalam, pemilihan material, dan custom furniture untuk hunian maupun komersial.</p>
+      </div>
+      <!-- card 3 -->
+      <div class="service-card p-7 rounded-sm bg-paperlight/60">
+        <svg class="w-8 h-8 mb-5" viewBox="0 0 24 24" fill="none" stroke="var(--rust)" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+        <h3 class="font-semibold text-lg mb-2">Konsultasi Ruang</h3>
+        <p class="text-sm text-stonedark leading-relaxed">Sesi konsultasi tunggal untuk menilai potensi lahan atau memperbaiki denah yang sudah ada.</p>
+      </div>
+      <!-- card 4 -->
+      <div class="service-card p-7 rounded-sm bg-paperlight/60">
+        <svg class="w-8 h-8 mb-5" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="1.4"><path d="M14 3l7 7-9 9-7 1 1-7 8-8z"/></svg>
+        <h3 class="font-semibold text-lg mb-2">Renovasi & Retrofit</h3>
+        <p class="text-sm text-stonedark leading-relaxed">Menghidupkan kembali bangunan lama tanpa membongkar seluruh strukturnya.</p>
+      </div>
+      <!-- card 5 -->
+      <div class="service-card p-7 rounded-sm bg-paperlight/60">
+        <svg class="w-8 h-8 mb-5" viewBox="0 0 24 24" fill="none" stroke="var(--moss)" stroke-width="1.4"><path d="M12 22V12M12 12L4 7M12 12l8-5M4 7l8-5 8 5"/></svg>
+        <h3 class="font-semibold text-lg mb-2">Desain Lansekap</h3>
+        <p class="text-sm text-stonedark leading-relaxed">Penataan taman, resapan air, dan vegetasi lokal yang tahan iklim tropis.</p>
+      </div>
+      <!-- card 6 -->
+      <div class="service-card p-7 rounded-sm bg-paperlight/60">
+        <svg class="w-8 h-8 mb-5" viewBox="0 0 24 24" fill="none" stroke="var(--rust)" stroke-width="1.4"><path d="M3 7l9-4 9 4-9 4-9-4zm0 5l9 4 9-4M3 17l9 4 9-4"/></svg>
+        <h3 class="font-semibold text-lg mb-2">Manajemen Konstruksi</h3>
+        <p class="text-sm text-stonedark leading-relaxed">Pengawasan berkala di lapangan agar hasil bangun sesuai gambar dan spesifikasi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="proses" class="py-24">
+  <div class="container-xl px-4">
+    <div class="sheet-mark inline-block mb-10" data-sheet="SHEET A-03 / PROSES KERJA"></div>
+    <h2 class="font-display text-4xl font-semibold mb-14 max-w-lg mt-8">Enam tahap, ditulis di setiap kontrak kerja kami.</h2>
+
+    <div class="relative border-l border-black/15 ml-3 reveal-stagger reveal">
+      <div class="pl-8 pb-12 relative">
+        <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full" style="background:var(--brass)"></span>
+        <p class="font-mono-label text-xs text-brass mb-1">GBR A-101</p>
+        <h3 class="font-semibold text-lg mb-1">Konsultasi & Riset Lahan</h3>
+        <p class="text-sm text-stonedark max-w-xl">Kunjungan lokasi, survei arah angin dan matahari, serta diskusi kebutuhan dan anggaran.</p>
+      </div>
+      <div class="pl-8 pb-12 relative">
+        <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full" style="background:var(--brass)"></span>
+        <p class="font-mono-label text-xs text-brass mb-1">GBR A-102</p>
+        <h3 class="font-semibold text-lg mb-1">Konsep & Skematik</h3>
+        <p class="text-sm text-stonedark max-w-xl">Sketsa denah, zonasi ruang, dan studi masa bangunan untuk disetujui klien.</p>
+      </div>
+      <div class="pl-8 pb-12 relative">
+        <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full" style="background:var(--brass)"></span>
+        <p class="font-mono-label text-xs text-brass mb-1">GBR A-103</p>
+        <h3 class="font-semibold text-lg mb-1">Pengembangan Desain</h3>
+        <p class="text-sm text-stonedark max-w-xl">Detail material, sistem struktur, dan visualisasi 3D untuk memastikan tampilan akhir.</p>
+      </div>
+      <div class="pl-8 pb-12 relative">
+        <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full" style="background:var(--brass)"></span>
+        <p class="font-mono-label text-xs text-brass mb-1">GBR A-104</p>
+        <h3 class="font-semibold text-lg mb-1">Dokumen Konstruksi</h3>
+        <p class="text-sm text-stonedark max-w-xl">Gambar kerja lengkap dan rencana anggaran biaya, siap digunakan kontraktor.</p>
+      </div>
+      <div class="pl-8 pb-12 relative">
+        <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full" style="background:var(--brass)"></span>
+        <p class="font-mono-label text-xs text-brass mb-1">GBR A-105</p>
+        <h3 class="font-semibold text-lg mb-1">Pengawasan Pembangunan</h3>
+        <p class="text-sm text-stonedark max-w-xl">Kunjungan lapangan berkala untuk memastikan eksekusi sesuai gambar kerja.</p>
+      </div>
+      <div class="pl-8 relative">
+        <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full" style="background:var(--moss)"></span>
+        <p class="font-mono-label text-xs mb-1" style="color:var(--moss)">GBR A-106</p>
+        <h3 class="font-semibold text-lg mb-1">Serah Terima</h3>
+        <p class="text-sm text-stonedark max-w-xl">Pemeriksaan akhir bersama klien dan penyerahan dokumen as-built.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="proyek" class="py-24" style="background-color: rgba(168,162,150,.1);">
+  <div class="container-xl px-4">
+    <div class="sheet-mark inline-block mb-4" data-sheet="SHEET A-04 / PORTOFOLIO"></div>
+    <div class="flex flex-wrap justify-between items-end gap-6 mb-10 mt-10">
+      <h2 class="font-display text-4xl font-semibold max-w-lg">Proyek terpilih.</h2>
+      <div class="flex flex-wrap gap-2 font-mono-label text-xs" id="filterButtons">
+        <button class="filter-btn active-filter border px-4 py-2 rounded-full" data-filter="all">SEMUA</button>
+        <button class="filter-btn border px-4 py-2 rounded-full" data-filter="residensial">RESIDENSIAL</button>
+        <button class="filter-btn border px-4 py-2 rounded-full" data-filter="komersial">KOMERSIAL</button>
+        <button class="filter-btn border px-4 py-2 rounded-full" data-filter="publik">PUBLIK</button>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolioGrid">
+      <!-- items generated with data attrs consumed by JS for modal -->
+      <div class="project-card relative rounded-sm reveal" data-category="residensial"
+           data-title="Rumah Sembada" data-location="Sleman, Yogyakarta" data-year="2023" data-category-label="Residensial"
+           data-desc="Rumah satu lantai dengan courtyard tengah sebagai sumber cahaya dan sirkulasi udara silang, dirancang untuk keluarga tiga generasi.">
+        <img src="https://picsum.photos/seed/atap-r1/700/560" class="w-full object-cover" style="aspect-ratio:4/3.2;" alt="Rumah Sembada, Sleman">
+        <div class="project-overlay absolute inset-0 flex items-end p-5">
+          <div class="text-paperlight">
+            <p class="font-mono-label text-[10px] text-brasslight">RESIDENSIAL — 2023</p>
+            <h3 class="font-display text-xl">Rumah Sembada</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card relative rounded-sm reveal" data-category="komersial"
+           data-title="Kopi Anjani Roastery" data-location="Bantul, Yogyakarta" data-year="2022" data-category-label="Komersial"
+           data-desc="Renovasi gudang tembakau lama menjadi ruang roasting dan kedai kopi, mempertahankan struktur kayu asli sebagai elemen utama interior.">
+        <img src="https://picsum.photos/seed/atap-k1/700/560" class="w-full object-cover" style="aspect-ratio:4/3.2;" alt="Kopi Anjani Roastery, Bantul">
+        <div class="project-overlay absolute inset-0 flex items-end p-5">
+          <div class="text-paperlight">
+            <p class="font-mono-label text-[10px] text-brasslight">KOMERSIAL — 2022</p>
+            <h3 class="font-display text-xl">Kopi Anjani Roastery</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card relative rounded-sm reveal" data-category="publik"
+           data-title="Perpustakaan Cendana" data-location="Kota Yogyakarta" data-year="2021" data-category-label="Publik"
+           data-desc="Perluasan perpustakaan sekolah dengan ruang baca semi-outdoor dan sistem pencahayaan alami dari atap shed.">
+        <img src="https://picsum.photos/seed/atap-p1/700/560" class="w-full object-cover" style="aspect-ratio:4/3.2;" alt="Perpustakaan Cendana, Yogyakarta">
+        <div class="project-overlay absolute inset-0 flex items-end p-5">
+          <div class="text-paperlight">
+            <p class="font-mono-label text-[10px] text-brasslight">PUBLIK — 2021</p>
+            <h3 class="font-display text-xl">Perpustakaan Cendana</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card relative rounded-sm reveal" data-category="residensial"
+           data-title="Griya Kalimosodo" data-location="Bantul, Yogyakarta" data-year="2020" data-category-label="Residensial"
+           data-desc="Rumah dua lantai dengan fasad batu bata ekspos dan taman tropis di setiap sisi bangunan untuk menjaga privasi tanpa pagar tinggi.">
+        <img src="https://picsum.photos/seed/atap-r2/700/560" class="w-full object-cover" style="aspect-ratio:4/3.2;" alt="Griya Kalimosodo, Bantul">
+        <div class="project-overlay absolute inset-0 flex items-end p-5">
+          <div class="text-paperlight">
+            <p class="font-mono-label text-[10px] text-brasslight">RESIDENSIAL — 2020</p>
+            <h3 class="font-display text-xl">Griya Kalimosodo</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card relative rounded-sm reveal" data-category="komersial"
+           data-title="Hotel Wasesa Lobby" data-location="Kaliurang, Yogyakarta" data-year="2019" data-category-label="Komersial"
+           data-desc="Penataan ulang lobi hotel dengan material lokal — batu candi dan anyaman bambu — untuk memperkuat identitas lokasi kaki gunung.">
+        <img src="https://picsum.photos/seed/atap-k2/700/560" class="w-full object-cover" style="aspect-ratio:4/3.2;" alt="Hotel Wasesa Lobby, Kaliurang">
+        <div class="project-overlay absolute inset-0 flex items-end p-5">
+          <div class="text-paperlight">
+            <p class="font-mono-label text-[10px] text-brasslight">KOMERSIAL — 2019</p>
+            <h3 class="font-display text-xl">Hotel Wasesa Lobby</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card relative rounded-sm reveal" data-category="publik"
+           data-title="Ruang Terbuka Tara Bumi" data-location="Gunungkidul, Yogyakarta" data-year="2018" data-category-label="Publik"
+           data-desc="Ruang komunal untuk yayasan lingkungan, dibangun dari bambu dan bata daur ulang, dengan panggung terbuka menghadap lembah.">
+        <img src="https://picsum.photos/seed/atap-p2/700/560" class="w-full object-cover" style="aspect-ratio:4/3.2;" alt="Ruang Terbuka Tara Bumi, Gunungkidul">
+        <div class="project-overlay absolute inset-0 flex items-end p-5">
+          <div class="text-paperlight">
+            <p class="font-mono-label text-[10px] text-brasslight">PUBLIK — 2018</p>
+            <h3 class="font-display text-xl">Ruang Terbuka Tara Bumi</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT MODAL (Bootstrap) -->
+<div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-sm" style="background-color:var(--paper-light); color:var(--ink);">
+      <div class="modal-header border-0 pb-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body px-4 pb-4 pt-0">
+        <p class="font-mono-label text-xs text-brass mb-2" id="modalMeta"></p>
+        <h3 class="font-display text-3xl mb-4" id="modalTitle"></h3>
+        <p class="text-sm text-stonedark leading-relaxed" id="modalDesc"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS (Bootstrap carousel) -->
+<section id="testimoni" class="py-24">
+  <div class="container-xl px-4">
+    <div class="sheet-mark inline-block mb-10" data-sheet="SHEET A-06 / TESTIMONI"></div>
+    <div id="testiCarousel" class="carousel slide max-w-2xl mx-auto mt-10" data-bs-ride="carousel">
+      <div class="carousel-inner text-center">
+        <div class="carousel-item active">
+          <p class="font-display text-2xl italic leading-relaxed mb-6">“Prosesnya jelas dari awal — kami tahu persis di tahap mana desain kami setiap dua minggu. Rumah jadi persis seperti yang kami bayangkan.”</p>
+          <p class="font-mono-label text-xs text-stone">BU RATNA — KLIEN, RUMAH SEMBADA</p>
+        </div>
+        <div class="carousel-item">
+          <p class="font-display text-2xl italic leading-relaxed mb-6">“Tim ATAP mempertahankan struktur kayu gudang lama kami dan mengubahnya jadi ruang roasting yang malah jadi daya tarik utama pelanggan.”</p>
+          <p class="font-mono-label text-xs text-stone">MAS ANJANI — PEMILIK, KOPI ANJANI ROASTERY</p>
+        </div>
+        <div class="carousel-item">
+          <p class="font-display text-2xl italic leading-relaxed mb-6">“Pengawasan lapangan mereka ketat. Beberapa kali detail di lapangan diperbaiki sebelum kami sendiri menyadari ada yang meleset dari gambar.”</p>
+          <p class="font-mono-label text-xs text-stone">PAK BUDI — KONTRAKTOR MITRA</p>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#testiCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" style="filter:invert(1) grayscale(1) opacity(.5)"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#testiCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" style="filter:invert(1) grayscale(1) opacity(.5)"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="tim" class="py-24" style="background-color: rgba(168,162,150,.1);">
+  <div class="container-xl px-4">
+    <div class="sheet-mark inline-block mb-10" data-sheet="SHEET A-07 / TIM"></div>
+    <h2 class="font-display text-4xl font-semibold mb-12 mt-10 max-w-lg">Orang-orang di balik gambar kerja.</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal-stagger reveal">
+      <div class="text-center">
+        <img src="https://picsum.photos/seed/atap-team1/300/300" class="w-full rounded-sm mb-3 object-cover" style="aspect-ratio:1/1;" alt="Foto potret Ayu Prasetya">
+        <h3 class="font-semibold">Ayu Prasetya</h3>
+        <p class="font-mono-label text-xs text-stone">PRINCIPAL ARCHITECT</p>
+      </div>
+      <div class="text-center">
+        <img src="https://picsum.photos/seed/atap-team2/300/300" class="w-full rounded-sm mb-3 object-cover" style="aspect-ratio:1/1;" alt="Foto potret Dimas Wirawan">
+        <h3 class="font-semibold">Dimas Wirawan</h3>
+        <p class="font-mono-label text-xs text-stone">LEAD INTERIOR DESIGNER</p>
+      </div>
+      <div class="text-center">
+        <img src="https://picsum.photos/seed/atap-team3/300/300" class="w-full rounded-sm mb-3 object-cover" style="aspect-ratio:1/1;" alt="Foto potret Sari Handayani">
+        <h3 class="font-semibold">Sari Handayani</h3>
+        <p class="font-mono-label text-xs text-stone">PROJECT MANAGER</p>
+      </div>
+      <div class="text-center">
+        <img src="https://picsum.photos/seed/atap-team4/300/300" class="w-full rounded-sm mb-3 object-cover" style="aspect-ratio:1/1;" alt="Foto potret Reza Kurniawan">
+        <h3 class="font-semibold">Reza Kurniawan</h3>
+        <p class="font-mono-label text-xs text-stone">STRUCTURAL CONSULTANT</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG / JURNAL -->
+<section id="jurnal" class="py-24">
+  <div class="container-xl px-4">
+    <div class="sheet-mark inline-block mb-4" data-sheet="SHEET A-08 / JURNAL"></div>
+    <h2 class="font-display text-4xl font-semibold mb-12 mt-10 max-w-lg">Catatan dari studio.</h2>
+
+    <div class="grid md:grid-cols-3 gap-6 reveal-stagger reveal">
+      <article class="border border-black/10 rounded-sm overflow-hidden">
+        <img src="https://picsum.photos/seed/atap-blog1/600/380" class="w-full object-cover" style="aspect-ratio:16/10;" alt="Ventilasi silang rumah tropis">
+        <div class="p-5">
+          <p class="font-mono-label text-[10px] text-brass mb-2">DESAIN TROPIS — 12 JUL 2026</p>
+          <h3 class="font-display text-xl mb-2">Kenapa Rumah Tropis Tidak Selalu Butuh AC</h3>
+          <p class="text-sm text-stonedark mb-4">Ventilasi silang dan orientasi bangunan yang tepat bisa menurunkan suhu ruang dalam beberapa derajat tanpa listrik.</p>
+          <button class="blog-open text-sm font-medium underline underline-offset-4"
+            data-title="Kenapa Rumah Tropis Tidak Selalu Butuh AC"
+            data-meta="DESAIN TROPIS — 12 Juli 2026 — oleh Ayu Prasetya"
+            data-body="Sebagian besar panas dalam rumah tropis berasal dari radiasi atap dan dinding yang terkena matahari langsung sepanjang hari, bukan dari suhu udara luar itu sendiri. Di ATAP Studio, kami selalu memulai proses desain dengan studi arah matahari dan angin dominan di lahan sebelum menggambar satu ruangpun. Bukaan ditempatkan berseberangan agar udara bisa mengalir melintasi ruangan, sementara teritisan atap yang lebar melindungi dinding dari paparan matahari sore. Material seperti bata ekspos dan langit-langit tinggi juga membantu menyerap dan melepas panas secara perlahan. Kombinasi strategi pasif ini, jika direncanakan sejak awal, bisa membuat ruang tetap nyaman sepanjang hari bahkan tanpa pendingin ruangan — dan tentu saja, menghemat tagihan listrik jangka panjang."
+            class="w-full text-left">Baca Selengkapnya →</button>
+        </div>
+      </article>
+
+      <article class="border border-black/10 rounded-sm overflow-hidden">
+        <img src="https://picsum.photos/seed/atap-blog2/600/380" class="w-full object-cover" style="aspect-ratio:16/10;" alt="Renovasi bangunan lama">
+        <div class="p-5">
+          <p class="font-mono-label text-[10px] text-brass mb-2">RENOVASI — 03 JUN 2026</p>
+          <h3 class="font-display text-xl mb-2">Tiga Hal yang Kami Periksa Sebelum Merenovasi Bangunan Lama</h3>
+          <p class="text-sm text-stonedark mb-4">Tidak semua struktur lama layak dipertahankan — begini cara tim kami menilainya sebelum membuat rencana renovasi.</p>
+          <button class="blog-open text-sm font-medium underline underline-offset-4"
+            data-title="Tiga Hal yang Kami Periksa Sebelum Merenovasi Bangunan Lama"
+            data-meta="RENOVASI — 03 Juni 2026 — oleh Reza Kurniawan"
+            data-body="Sebelum menyentuh gambar desain, tim kami selalu melakukan asesmen struktur terhadap bangunan lama yang akan direnovasi. Pertama, kami memeriksa kondisi pondasi dan tanda-tanda penurunan bangunan, karena ini menentukan apakah penambahan lantai atau beban baru masih memungkinkan. Kedua, kami menilai kualitas kayu dan elemen struktural utama — kayu yang lapuk sebagian mungkin masih bisa diselamatkan dengan penguatan, tapi kerusakan menyeluruh biasanya berarti penggantian total. Ketiga, kami mengecek sistem drainase dan kelembapan pada dinding, sumber masalah paling umum pada bangunan tua di iklim tropis. Hasil dari tiga pemeriksaan ini menentukan apakah proyek berjalan sebagai retrofit ringan atau perlu pembongkaran struktur secara lebih besar."
+            class="w-full text-left">Baca Selengkapnya →</button>
+        </div>
+      </article>
+
+      <article class="border border-black/10 rounded-sm overflow-hidden">
+        <img src="https://picsum.photos/seed/atap-blog3/600/380" class="w-full object-cover" style="aspect-ratio:16/10;" alt="Material lokal Yogyakarta">
+        <div class="p-5">
+          <p class="font-mono-label text-[10px] text-brass mb-2">MATERIAL — 19 MEI 2026</p>
+          <h3 class="font-display text-xl mb-2">Mengenal Ulang Material Lokal di Sekitar Yogyakarta</h3>
+          <p class="text-sm text-stonedark mb-4">Batu candi, bambu petung, dan bata merah lokal sering lebih relevan dibanding material impor untuk iklim setempat.</p>
+          <button class="blog-open text-sm font-medium underline underline-offset-4"
+            data-title="Mengenal Ulang Material Lokal di Sekitar Yogyakarta"
+            data-meta="MATERIAL — 19 Mei 2026 — oleh Dimas Wirawan"
+            data-body="Ada godaan besar untuk selalu memilih material impor karena dianggap lebih modern, padahal wilayah sekitar Yogyakarta punya banyak material lokal yang justru lebih cocok secara iklim dan lebih terjangkau. Batu candi dari daerah Muntilan, misalnya, punya daya tahan tinggi terhadap kelembapan dan memberi kesan hangat pada fasad tanpa perlu perawatan berlebih. Bambu petung yang diolah dengan pengawetan yang tepat bisa menjadi elemen struktur ringan sekaligus dekoratif, terutama untuk kanopi dan pergola. Bata merah lokal, dengan pembakaran yang konsisten, juga memberi performa termal yang baik dibanding beberapa material fasad modern. Menggunakan material lokal bukan hanya soal identitas visual, tapi juga soal efisiensi biaya pengiriman dan mendukung perajin di sekitar lokasi proyek."
+            class="w-full text-left">Baca Selengkapnya →</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG MODAL -->
+<div class="modal fade" id="blogModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-sm" style="background-color:var(--paper-light); color:var(--ink);">
+      <div class="modal-header border-0 pb-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body px-4 pb-4 pt-0">
+        <p class="font-mono-label text-xs text-brass mb-2" id="blogModalMeta"></p>
+        <h3 class="font-display text-3xl mb-4" id="blogModalTitle"></h3>
+        <p class="text-sm text-stonedark leading-relaxed" id="blogModalBody"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BANNER -->
+<section class="py-20" style="background-color:var(--ink); color:var(--paper-light);">
+  <div class="container-xl px-4 flex flex-wrap items-center justify-between gap-6">
+    <h2 class="font-display text-3xl md:text-4xl max-w-lg">Punya lahan atau bangunan yang ingin didiskusikan?</h2>
+    <a href="#kontak" class="px-6 py-3 rounded-sm text-sm font-medium inline-block" style="background:var(--brass); color:#141310;">Jadwalkan Konsultasi</a>
+  </div>
+</section>
+
+<!-- FAQ (Bootstrap accordion) -->
+<section id="faq" class="py-24">
+  <div class="container-xl px-4">
+    <div class="sheet-mark inline-block mb-10" data-sheet="SHEET A-09 / FAQ"></div>
+    <div class="grid lg:grid-cols-3 gap-12 mt-10">
+      <div>
+        <h2 class="font-display text-4xl font-semibold">Pertanyaan yang sering ditanyakan.</h2>
+      </div>
+      <div class="lg:col-span-2">
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Berapa lama proses desain rumah tinggal biasanya?</button>
+            </h3>
+            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-sm text-stonedark">Untuk rumah tinggal skala menengah, proses dari konsultasi awal hingga dokumen konstruksi lengkap biasanya memakan waktu 2–4 bulan, tergantung kompleksitas dan kecepatan keputusan dari klien.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Apakah ATAP Studio juga menangani pembangunannya?</button>
+            </h3>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-sm text-stonedark">Kami tidak bertindak sebagai kontraktor, namun kami menyediakan layanan manajemen konstruksi untuk mengawasi kontraktor pilihan klien agar hasil bangunan sesuai gambar kerja.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Bagaimana skema biaya jasa desain?</button>
+            </h3>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-sm text-stonedark">Biaya jasa dihitung berdasarkan luas bangunan dan tingkat kerumitan proyek, dengan rincian yang kami jelaskan secara transparan pada sesi konsultasi pertama sebelum kontrak ditandatangani.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Apakah bisa konsultasi dari luar kota?</button>
+            </h3>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-sm text-stonedark">Bisa. Sesi awal dapat dilakukan secara daring, namun kami tetap menyarankan kunjungan langsung ke lokasi sebelum tahap pengembangan desain dimulai.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontak" class="py-24 blueprint-bg" style="background-color: rgba(168,162,150,.12);">
+  <div class="container-xl px-4">
+    <div class="sheet-mark inline-block mb-10" data-sheet="SHEET A-10 / KONTAK"></div>
+    <div class="grid lg:grid-cols-2 gap-14 mt-10">
+      <div>
+        <h2 class="font-display text-4xl font-semibold mb-6">Mari mulai dari sebuah percakapan.</h2>
+        <p class="text-stonedark leading-relaxed mb-8 max-w-md">Ceritakan lahan, bangunan, atau ide ruang yang sedang Anda pikirkan. Tim kami akan membalas dalam 1–2 hari kerja.</p>
+
+        <div class="space-y-4 font-mono-label text-sm">
+          <div class="flex gap-3"><span class="text-brass">ALAMAT</span><span class="text-stonedark">Jl. Kaliurang KM 8, Sleman, Yogyakarta 55581</span></div>
+          <div class="flex gap-3"><span class="text-brass">TELEPON</span><span class="text-stonedark">+62 274 555 0182</span></div>
+          <div class="flex gap-3"><span class="text-brass">EMAIL</span><span class="text-stonedark">halo@atapstudio.id</span></div>
+          <div class="flex gap-3"><span class="text-brass">JAM KERJA</span><span class="text-stonedark">Senin–Jumat, 09.00–17.00 WIB</span></div>
+        </div>
+
+        <div class="flex gap-3 mt-8">
+          <a href="#" data-bs-toggle="tooltip" title="Instagram" class="w-10 h-10 rounded-full border border-black/20 flex items-center justify-center">IG</a>
+          <a href="#" data-bs-toggle="tooltip" title="LinkedIn" class="w-10 h-10 rounded-full border border-black/20 flex items-center justify-center">IN</a>
+          <a href="#" data-bs-toggle="tooltip" title="Pinterest" class="w-10 h-10 rounded-full border border-black/20 flex items-center justify-center">PT</a>
+        </div>
+      </div>
+
+      <form id="contactForm" novalidate class="bg-paperlight/70 p-8 rounded-sm border border-black/10">
+        <div id="formSuccess" class="hidden mb-5 p-4 text-sm rounded-sm" style="background: rgba(74,93,67,.12); color: var(--moss);">
+          Pesan terkirim. Tim kami akan menghubungi Anda segera.
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm font-medium mb-1" for="fName">Nama Lengkap</label>
+          <input id="fName" name="fName" type="text" class="w-full border border-black/20 rounded-sm px-3 py-2 bg-transparent" placeholder="Nama Anda">
+          <p class="text-xs mt-1 hidden" style="color:var(--rust)" id="errName">Nama wajib diisi.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-sm font-medium mb-1" for="fEmail">Email</label>
+            <input id="fEmail" name="fEmail" type="email" class="w-full border border-black/20 rounded-sm px-3 py-2 bg-transparent" placeholder="nama@email.com">
+            <p class="text-xs mt-1 hidden" style="color:var(--rust)" id="errEmail">Masukkan email yang valid.</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1" for="fPhone">Telepon</label>
+            <input id="fPhone" name="fPhone" type="tel" class="w-full border border-black/20 rounded-sm px-3 py-2 bg-transparent" placeholder="08xx-xxxx-xxxx">
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm font-medium mb-1" for="fSubject">Jenis Proyek</label>
+          <select id="fSubject" name="fSubject" class="w-full border border-black/20 rounded-sm px-3 py-2 bg-transparent">
+            <option>Rumah Tinggal</option>
+            <option>Renovasi</option>
+            <option>Komersial</option>
+            <option>Ruang Publik</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-medium mb-1" for="fMessage">Pesan</label>
+          <textarea id="fMessage" name="fMessage" rows="4" class="w-full border border-black/20 rounded-sm px-3 py-2 bg-transparent" placeholder="Ceritakan proyek Anda secara singkat"></textarea>
+          <p class="text-xs mt-1 hidden" style="color:var(--rust)" id="errMessage">Ceritakan sedikit tentang proyek Anda.</p>
+        </div>
+        <button type="submit" class="btn-brass w-full py-3 rounded-sm text-sm font-medium">Kirim Pesan</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="pt-16 pb-8" style="background-color:var(--ink); color:var(--stone);">
+  <div class="container-xl px-4">
+    <div class="grid md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+      <div>
+        <p class="font-display text-2xl text-paperlight mb-3">ATAP<span style="color:var(--brass)">.</span></p>
+        <p class="text-sm leading-relaxed max-w-xs">Studio arsitektur dan desain interior di Yogyakarta, merancang ruang yang menjawab iklim dan kebiasaan penghuninya sejak 2014.</p>
+      </div>
+      <div>
+        <h4 class="text-paperlight font-medium mb-3 text-sm">Navigasi</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#tentang" class="hover:text-paperlight">Tentang</a></li>
+          <li><a href="#layanan" class="hover:text-paperlight">Layanan</a></li>
+          <li><a href="#proyek" class="hover:text-paperlight">Proyek</a></li>
+          <li><a href="#jurnal" class="hover:text-paperlight">Jurnal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-paperlight font-medium mb-3 text-sm">Layanan</h4>
+        <ul class="space-y-2 text-sm">
+          <li>Desain Arsitektur</li>
+          <li>Desain Interior</li>
+          <li>Renovasi & Retrofit</li>
+          <li>Manajemen Konstruksi</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-paperlight font-medium mb-3 text-sm">Kabar Studio</h4>
+        <p class="text-sm mb-3">Catatan proyek dan diskon sesi konsultasi, sesekali ke email Anda.</p>
+        <form id="newsletterForm" class="flex gap-2">
+          <input type="email" required placeholder="Email Anda" class="min-w-0 flex-1 px-3 py-2 rounded-sm text-sm bg-transparent border border-white/20 text-paperlight placeholder:text-stone">
+          <button class="px-4 py-2 rounded-sm text-sm" style="background:var(--brass); color:#141310;">Kirim</button>
+        </form>
+        <p id="newsletterMsg" class="text-xs mt-2 hidden" style="color:var(--brasslight)">Terima kasih, email Anda tercatat.</p>
+      </div>
+    </div>
+    <div class="pt-6 flex flex-wrap justify-between gap-3 text-xs">
+      <p>© <span id="yearNow"></span> ATAP Studio. Seluruh hak cipta dilindungi.</p>
+      <p class="font-mono-label">DIRANCANG DI YOGYAKARTA</p>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Kembali ke atas" class="fixed bottom-6 right-6 w-11 h-11 rounded-full flex items-center justify-center z-50" style="background:var(--ink); color:var(--paper-light);">
+  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- Bootstrap JS bundle (navbar collapse, carousel, modal, accordion, tooltip) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ---------- Preloader ---------- */
+  window.addEventListener('load', function(){
+    var pre = document.getElementById('preloader');
+    setTimeout(function(){ pre.classList.add('hide'); }, 400);
+  });
+
+  /* ---------- Year ---------- */
+  document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+  /* ---------- Navbar scroll state + active link ---------- */
+  var nav = document.getElementById('mainNav');
+  var sections = document.querySelectorAll('section[id], header[id]');
+  var navLinks = document.querySelectorAll('.nav-link-custom');
+
+  function onScroll(){
+    if (window.scrollY > 40) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+
+    var backBtn = document.getElementById('backToTop');
+    if (window.scrollY > 600) backBtn.classList.add('show');
+    else backBtn.classList.remove('show');
+
+    var current = '';
+    sections.forEach(function(sec){
+      var top = sec.offsetTop - 120;
+      if (window.scrollY >= top) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(function(link){
+      link.classList.remove('active-link');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active-link');
+    });
+  }
+  document.addEventListener('scroll', onScroll);
+  onScroll();
+
+  document.getElementById('backToTop').addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* Collapse mobile menu after clicking a link */
+  var navCollapseEl = document.getElementById('navContent');
+  document.querySelectorAll('#navContent .nav-link').forEach(function(l){
+    l.addEventListener('click', function(){
+      if (navCollapseEl.classList.contains('show')) {
+        bootstrap.Collapse.getOrCreateInstance(navCollapseEl).hide();
+      }
+    });
+  });
+
+  /* ---------- Dark mode toggle (in-memory only, no storage) ---------- */
+  var darkBtn = document.getElementById('darkToggle');
+  darkBtn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+
+  /* ---------- Scroll reveal via IntersectionObserver ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  /* ---------- Animated counters ---------- */
+  var counters = document.querySelectorAll('.stat-num');
+  var counted = false;
+  var statsIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting && !counted){
+        counted = true;
+        counters.forEach(function(el){
+          var target = parseInt(el.getAttribute('data-count'), 10);
+          var start = 0;
+          var duration = 1400;
+          var startTime = null;
+          function step(ts){
+            if (!startTime) startTime = ts;
+            var progress = Math.min((ts - startTime) / duration, 1);
+            el.textContent = Math.floor(progress * (target - start) + start);
+            if (progress < 1) requestAnimationFrame(step);
+            else el.textContent = target;
+          }
+          requestAnimationFrame(step);
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+  var statsRow = document.getElementById('statsRow');
+  if (statsRow) statsIO.observe(statsRow);
+
+  /* ---------- Portfolio filter ---------- */
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var projectCards = document.querySelectorAll('.project-card');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active-filter'); });
+      btn.classList.add('active-filter');
+      var filter = btn.getAttribute('data-filter');
+      projectCards.forEach(function(card){
+        var match = filter === 'all' || card.getAttribute('data-category') === filter;
+        card.style.display = match ? '' : 'none';
+      });
+    });
+  });
+
+  /* ---------- Project modal ---------- */
+  var projectModalEl = document.getElementById('projectModal');
+  var projectModal = new bootstrap.Modal(projectModalEl);
+  projectCards.forEach(function(card){
+    card.addEventListener('click', function(){
+      document.getElementById('modalMeta').textContent =
+        card.getAttribute('data-category-label').toUpperCase() + ' — ' +
+        card.getAttribute('data-location') + ' — ' + card.getAttribute('data-year');
+      document.getElementById('modalTitle').textContent = card.getAttribute('data-title');
+      document.getElementById('modalDesc').textContent = card.getAttribute('data-desc');
+      projectModal.show();
+    });
+  });
+
+  /* ---------- Blog modal ---------- */
+  var blogModalEl = document.getElementById('blogModal');
+  var blogModal = new bootstrap.Modal(blogModalEl);
+  document.querySelectorAll('.blog-open').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.getElementById('blogModalMeta').textContent = btn.getAttribute('data-meta');
+      document.getElementById('blogModalTitle').textContent = btn.getAttribute('data-title');
+      document.getElementById('blogModalBody').textContent = btn.getAttribute('data-body');
+      blogModal.show();
+    });
+  });
+
+  /* ---------- Tooltips ---------- */
+  var tooltipEls = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+  tooltipEls.forEach(function(el){ new bootstrap.Tooltip(el); });
+
+  /* ---------- Contact form validation (no backend) ---------- */
+  var form = document.getElementById('contactForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var valid = true;
+    var name = document.getElementById('fName');
+    var email = document.getElementById('fEmail');
+    var message = document.getElementById('fMessage');
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    document.getElementById('errName').classList.add('hidden');
+    document.getElementById('errEmail').classList.add('hidden');
+    document.getElementById('errMessage').classList.add('hidden');
+    [name, email, message].forEach(function(f){ f.style.borderColor=''; });
+
+    if (!name.value.trim()){ document.getElementById('errName').classList.remove('hidden'); name.style.borderColor='var(--rust)'; valid = false; }
+    if (!emailPattern.test(email.value.trim())){ document.getElementById('errEmail').classList.remove('hidden'); email.style.borderColor='var(--rust)'; valid = false; }
+    if (!message.value.trim() || message.value.trim().length < 10){ document.getElementById('errMessage').classList.remove('hidden'); message.style.borderColor='var(--rust)'; valid = false; }
+
+    if (valid){
+      document.getElementById('formSuccess').classList.remove('hidden');
+      form.reset();
+      setTimeout(function(){ document.getElementById('formSuccess').classList.add('hidden'); }, 5000);
+    }
+  });
+
+  /* ---------- Newsletter ---------- */
+  var newsForm = document.getElementById('newsletterForm');
+  newsForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('newsletterMsg').classList.remove('hidden');
+    newsForm.reset();
+  });
+
+});
+</script>
+</body>
+</html>
